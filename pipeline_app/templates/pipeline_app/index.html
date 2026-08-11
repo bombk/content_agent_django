@@ -1,0 +1,38 @@
+{% extends "pipeline_app/base.html" %}
+{% block title %}New Run — Nepali Content Pipeline{% endblock %}
+{% block content %}
+    <div class="card">
+        <p class="stage-label">Editor → Scriptwriter → Nepali Translator</p>
+        <p class="muted">
+            Paste your raw notes below. The pipeline will clean up the grammar,
+            turn it into a punchy YouTube-style script, then localize it into
+            natural, code-switched Nepali.
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.raw_input }}
+            {% if form.raw_input.errors %}
+                <p class="muted" style="color: var(--danger);">{{ form.raw_input.errors|striptags }}</p>
+            {% endif %}
+            <button type="submit">Run Pipeline</button>
+        </form>
+    </div>
+
+    {% if recent_runs %}
+    <div class="card">
+        <p class="stage-label">Recent Runs</p>
+        <ul class="run-list">
+            {% for run in recent_runs %}
+            <li>
+                <a href="{% url 'pipeline_app:detail' run.pk %}">
+                    #{{ run.pk }} —
+                    <span class="status-badge status-{{ run.status }}">{{ run.get_status_display }}</span>
+                    — {{ run.raw_input|truncatechars:70 }}
+                </a>
+                <div class="muted">{{ run.created_at }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+{% endblock %}

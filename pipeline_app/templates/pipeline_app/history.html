@@ -1,0 +1,24 @@
+{% extends "pipeline_app/base.html" %}
+{% block title %}History — Nepali Content Pipeline{% endblock %}
+{% block content %}
+    <p class="muted"><a href="{% url 'pipeline_app:index' %}">&larr; New run</a></p>
+    <div class="card">
+        <p class="stage-label">All Runs</p>
+        {% if runs %}
+        <ul class="run-list">
+            {% for run in runs %}
+            <li>
+                <a href="{% url 'pipeline_app:detail' run.pk %}">
+                    #{{ run.pk }} —
+                    <span class="status-badge status-{{ run.status }}">{{ run.get_status_display }}</span>
+                    — {{ run.raw_input|truncatechars:90 }}
+                </a>
+                <div class="muted">{{ run.created_at }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No runs yet.</p>
+        {% endif %}
+    </div>
+{% endblock %}

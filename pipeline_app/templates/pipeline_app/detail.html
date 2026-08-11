@@ -1,0 +1,45 @@
+{% extends "pipeline_app/base.html" %}
+{% block title %}Run #{{ run.pk }} — Nepali Content Pipeline{% endblock %}
+{% block content %}
+    <p class="muted">
+        <a href="{% url 'pipeline_app:index' %}">&larr; New run</a>
+        &nbsp;|&nbsp;
+        <a href="{% url 'pipeline_app:history' %}">All runs</a>
+    </p>
+
+    <div class="card">
+        <p class="stage-label">Run #{{ run.pk }}
+            <span class="status-badge status-{{ run.status }}">{{ run.get_status_display }}</span>
+        </p>
+        <p class="muted">{{ run.created_at }}</p>
+        {% if run.error_message %}
+            <p style="color: var(--danger);">{{ run.error_message }}</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <p class="stage-label">Stage 0 — Raw Input</p>
+        <div class="content-block">{{ run.raw_input }}</div>
+    </div>
+
+    {% if run.edited_text %}
+    <div class="card">
+        <p class="stage-label">Stage 1 — Edited Text</p>
+        <div class="content-block">{{ run.edited_text }}</div>
+    </div>
+    {% endif %}
+
+    {% if run.script_text %}
+    <div class="card">
+        <p class="stage-label">Stage 2 — Video Script</p>
+        <div class="content-block">{{ run.script_text }}</div>
+    </div>
+    {% endif %}
+
+    {% if run.final_output %}
+    <div class="card">
+        <p class="stage-label">Stage 3 — Final Nepali Output</p>
+        <div class="content-block">{{ run.final_output }}</div>
+    </div>
+    {% endif %}
+{% endblock %}
